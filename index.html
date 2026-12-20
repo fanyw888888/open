@@ -1,1 +1,151 @@
-open
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>开始</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500&display=swap">
+<style>
+  :root{
+    --paper:#f4f1ea;
+    --ink:#1c1b19;
+    --ink-soft:#6b665c;
+    --line:#ddd6c8;
+    --accent:#1f3b30;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html,body{height:100%;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:clamp(28px,6vw,72px);
+    /* 极淡的纸张纹理，避免纯色发死 */
+    background-image:radial-gradient(rgba(28,27,25,.045) 1px,transparent 1px);
+    background-size:4px 4px;
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:13px;
+    letter-spacing:.08em;
+    color:var(--ink-soft);
+  }
+  header .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--accent);
+    flex:none;
+  }
+
+  main{
+    max-width:640px;
+    padding:clamp(24px,5vh,48px) 0;
+  }
+
+  h1{
+    font-family:"Noto Serif SC","Songti SC",Georgia,serif;
+    font-weight:700;
+    font-size:clamp(30px,6.4vw,56px);
+    line-height:1.28;
+    letter-spacing:.01em;
+    margin-bottom:clamp(14px,2.4vw,22px);
+  }
+
+  p.sub{
+    font-size:clamp(14px,1.6vw,16px);
+    line-height:1.95;
+    color:var(--ink-soft);
+    max-width:30em;
+    margin-bottom:clamp(30px,5vw,44px);
+  }
+
+  .btn{
+    --h:clamp(52px,13vw,56px);
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    height:var(--h);
+    padding:0 clamp(24px,6vw,32px);
+    border-radius:var(--h);
+    background:var(--accent);
+    color:#f4f1ea;
+    font-size:clamp(15px,1.8vw,16px);
+    font-weight:500;
+    letter-spacing:.04em;
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+    box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 6px 18px -10px rgba(31,59,48,.9);
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+  }
+  .btn .arrow{
+    transition:transform .22s ease;
+    font-size:.95em;
+    line-height:1;
+  }
+  .btn:hover{background:#274a3c;transform:translateY(-1px);}
+  .btn:hover .arrow{transform:translateX(4px);}
+  .btn:active{transform:translateY(1px) scale(.995);box-shadow:none;}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+
+  footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    border-top:1px solid var(--line);
+    padding-top:18px;
+    font-size:12px;
+    letter-spacing:.06em;
+    color:var(--ink-soft);
+  }
+
+  /* 窄屏收一下，留出安全区 */
+  @media (max-width:480px){
+    body{padding:24px 22px calc(24px + env(safe-area-inset-bottom));}
+    h1{line-height:1.35;}
+    footer{font-size:11px;}
+  }
+  @media (max-height:520px) and (orientation:landscape){
+    body{padding:18px 28px;}
+    main{padding:8px 0 16px;}
+    h1{font-size:clamp(24px,4vw,34px);}
+    p.sub{margin-bottom:22px;}
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <span class="dot" aria-hidden="true"></span>
+    <span>已就绪</span>
+  </header>
+
+  <main>
+    <h1>准备好了就<br>点下面这个。</h1>
+    <p class="sub">没有多余的东西。一个入口，一次跳转，剩下的交给那边。</p>
+
+    <a class="btn" href="#" target="_blank" rel="noopener noreferrer">
+      <span>进入</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </main>
+
+  <footer>
+    <span>简单一点</span>
+    <span>2026</span>
+  </footer>
+
+</body>
+</html>
